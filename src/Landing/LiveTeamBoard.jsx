@@ -65,7 +65,7 @@ function LiveTeamBoard() {
         cache: "no-store",
       });
 
-      if (response.status === 404) {
+      if (response.status === 204 || response.status === 404) {
         setBoard(null);
         setError("");
         setLastUpdated(new Date());
@@ -78,7 +78,7 @@ function LiveTeamBoard() {
 
       const data = await response.json();
 
-      setBoard(data);
+      setBoard(data || null);
       setError("");
       setLastUpdated(new Date());
     } catch (err) {

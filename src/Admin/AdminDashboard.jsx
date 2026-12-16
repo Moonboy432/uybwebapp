@@ -811,6 +811,7 @@ function ResetSeasonCard({ players, updatePlayer }) {
         players.map((p) => {
           const formData = new FormData();
           formData.append("name", p.name);
+          formData.append("position", p.position);
           formData.append("goals", 0);
           formData.append("assists", 0);
           formData.append("played", 0);

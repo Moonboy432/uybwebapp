@@ -31,7 +31,7 @@ export default function Navbar() {
 
       setHasActiveGameDay(Boolean(data && data.status === "active"));
     } catch (error) {
-      console.error("Error checking active game day:", error);
+     // console.error("Error checking active game day:", error);
     }
   }, []);
 
