@@ -17,6 +17,7 @@ import {
   Camera,
   Loader2,
   Star,
+  ShieldCheck,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { usePlayers } from "../context/PlayerContext";
@@ -117,6 +118,10 @@ export default function PlayerDashboard() {
   );
   const sortedByAssists = [...players].sort(
     (a, b) => (b.assists ?? 0) - (a.assists ?? 0),
+  );
+
+  const sortedByCleanSheets = [...players].sort(
+    (a, b) => (b.cleanSheets ?? 0) - (a.cleanSheets ?? 0),
   );
 
   useEffect(() => {
@@ -771,6 +776,9 @@ export default function PlayerDashboard() {
               />
               <h2 className="text-2xl font-bold text-black text-center">🏆</h2>
             </div>
+            <h2 className="text-center text-xl font-extrabold text-black mb-1">
+              MAIN LEAGUE
+            </h2>
             <div className="text-center text-xs font-bold mb-6 animate-bounce">
               TAP TO VIEW PICTURES OR STATS
             </div>
@@ -806,7 +814,7 @@ export default function PlayerDashboard() {
                       )}
                     </span>
                     <span className="font-bold text-black shrink-0">
-                      {points} pts
+                      {points}
                     </span>
                   </button>
                 );
@@ -839,19 +847,19 @@ export default function PlayerDashboard() {
               <h2 className="text-2xl font-bold text-black text-center">⚽</h2>
             </div>
             <h2 className="text-center text-xl font-extrabold text-black mb-1">
-              TOP SCORERS
+              GOALS
             </h2>
             <div className="text-center text-xs font-bold mb-6 animate-bounce">
               TAP ON ANY PLAYER TO VIEW THEIR STATS
             </div>
             <div className="max-w-lg mx-auto space-y-3">
-              {sortedByGoals.map((p, i) => (
+              {sortedByGoals.slice(0, 5).map((p, i) => (
                 <StatLeaderboardRow
                   key={p._id}
                   p={p}
                   i={i}
                   statValue={p.goals ?? 0}
-                  statLabel="goals"
+                  statLabel=""
                   onSelect={(p) => openProfile(p, "goals")}
                 />
               ))}
@@ -882,23 +890,70 @@ export default function PlayerDashboard() {
               <h2 className="text-2xl font-bold text-black text-center">🅰️</h2>
             </div>
             <h2 className="text-center text-xl font-extrabold text-black mb-1">
-              TOP ASSISTERS
+              ASSISTS
             </h2>
             <div className="text-center text-xs font-bold mb-6 animate-bounce">
               TAP ON ANY PLAYER TO VIEW THEIR STATS
             </div>
             <div className="max-w-lg mx-auto space-y-3">
-              {sortedByAssists.map((p, i) => (
+              {sortedByAssists.slice(0, 5).map((p, i) => (
                 <StatLeaderboardRow
                   key={p._id}
                   p={p}
                   i={i}
                   statValue={p.assists ?? 0}
-                  statLabel="assists"
+                  statLabel=""
                   onSelect={(p) => openProfile(p, "assists")}
                 />
               ))}
             </div>
+            <div className="flex justify-center mt-6 pb-6">
+              <button
+                onClick={() => navigate(-1)}
+                className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white font-bold px-8 py-3 rounded-2xl shadow-xl transition-all"
+              >
+                <X size={18} /> Close Leaderboard
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Full Page Clean Sheets Leaderboard Overlay */}
+      {view === "cleansheets" && (
+        <div className="fixed inset-0 z-50 bg-gradient-to-r from-blue-400 to-blue-300 overflow-y-auto">
+          <div className="p-4 sm:p-6">
+            <div className="flex items-center justify-center gap-3 mb-1">
+              <h2 className="text-2xl font-bold text-black text-center">🛡️</h2>
+              <img
+                src="/uybfclogo.png"
+                alt="Club Logo"
+                className="w-20 h-20 object-contain"
+              />
+              <h2 className="text-2xl font-bold text-black text-center">🛡️</h2>
+            </div>
+
+            <h2 className="text-center text-xl font-extrabold text-black mb-1">
+              CLEAN SHEETS
+            </h2>
+
+            <div className="text-center text-xs font-bold mb-6 animate-bounce">
+              TAP ON ANY PLAYER TO VIEW THEIR STATS
+            </div>
+
+            <div className="max-w-lg mx-auto space-y-3">
+              {sortedByCleanSheets.slice(0, 5).map((p, i) => (
+                <StatLeaderboardRow
+                  key={p._id}
+                  p={p}
+                  i={i}
+                  statValue={p.cleanSheets ?? 0}
+                  statLabel=""
+                  onSelect={(p) => openProfile(p, "cleansheets")}
+                />
+              ))}
+            </div>
+
             <div className="flex justify-center mt-6 pb-6">
               <button
                 onClick={() => navigate(-1)}
@@ -1033,6 +1088,17 @@ export default function PlayerDashboard() {
           >
             <Award size={20} /> <p className="font-bold">Assists</p>
           </button>
+
+          <button
+            onClick={() => {
+              openView("cleansheets");
+              setSidebarOpen(false);
+            }}
+            className="flex items-center gap-3 w-full text-left hover:bg-gray-100 p-2 rounded-xl"
+          >
+            <ShieldCheck size={20} /> <p className="font-bold">C Sheets</p>
+          </button>
+
           <button
             onClick={() => {
               openView("entrylist");
@@ -1040,7 +1106,7 @@ export default function PlayerDashboard() {
             }}
             className="flex items-center gap-3 w-full text-left hover:bg-gray-100 p-2 rounded-xl"
           >
-            <ClipboardList size={20} /> <p className="font-bold">Entry List</p>
+            <ClipboardList size={20} /> <p className="font-bold">Tickets</p>
           </button>
         </nav>
         <div className="mt-auto">
@@ -1113,55 +1179,6 @@ export default function PlayerDashboard() {
 
         {/* Stats Cards */}
         {player && renderPlayerStats(player, true)}
-
-        {/* Club Leaderboard preview */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="bg-blue-200 p-4 sm:p-6 rounded-2xl shadow-xl lg:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <h3 className="font-semibold text-sm flex-1">CLUB LEADERBOARD</h3>
-              <div className="relative shrink-0" ref={tooltipRef}>
-                <button
-                  onClick={() => setShowTooltip((v) => !v)}
-                  className="flex items-center justify-center w-6 h-6 rounded-full bg-black/10 hover:bg-black/20 transition-colors"
-                  aria-label="Leaderboard info"
-                >
-                  <Info size={13} className="text-gray-700" />
-                </button>
-                {showTooltip && (
-                  <div className="absolute right-0 top-8 z-10 bg-white text-black text-xs font-medium rounded-xl shadow-xl px-3 py-2 w-48 leading-relaxed">
-                    Tap any player's name to view their full stats.
-                  </div>
-                )}
-              </div>
-            </div>
-            <div className="space-y-1">
-              {sorted.slice(0, 5).map((p, i) => {
-                const points = Math.round(getPoints(p));
-                const isMe = p._id === player?._id;
-                return (
-                  <button
-                    key={p._id}
-                    onClick={() => openProfile(p, "dashboard")}
-                    className={`flex items-center gap-1.5 text-xs font-semibold px-2 py-1.5 rounded-lg w-full text-left transition-colors
-                      ${isMe ? "bg-yellow-300 text-black" : "text-black hover:bg-blue-300"}`}
-                  >
-                    <span className="w-4 shrink-0">{i + 1}.</span>
-                    <RankBadge playerId={p._id} currentRank={i + 1} />
-                    <span className="flex-1 truncate">
-                      {p.name}
-                      {isMe && (
-                        <span className="font-normal ml-1 opacity-60">
-                          (you)
-                        </span>
-                      )}
-                    </span>
-                    <span className="shrink-0 tabular-nums">{points} pts</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
       </main>
     </div>
   );
