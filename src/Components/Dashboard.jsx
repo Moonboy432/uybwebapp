@@ -784,7 +784,7 @@ export default function PlayerDashboard() {
             </div>
 
             <div className="max-w-lg mx-auto space-y-3">
-              {sorted.map((p, i) => {
+              {sorted.slice(0, 20).map((p, i) => {
                 const points = Math.round(getPoints(p));
                 const isMe = p._id === player?._id;
                 return (
@@ -853,7 +853,7 @@ export default function PlayerDashboard() {
               TAP ON ANY PLAYER TO VIEW THEIR STATS
             </div>
             <div className="max-w-lg mx-auto space-y-3">
-              {sortedByGoals.slice(0, 5).map((p, i) => (
+              {sortedByGoals.slice(0, 10).map((p, i) => (
                 <StatLeaderboardRow
                   key={p._id}
                   p={p}
@@ -896,7 +896,7 @@ export default function PlayerDashboard() {
               TAP ON ANY PLAYER TO VIEW THEIR STATS
             </div>
             <div className="max-w-lg mx-auto space-y-3">
-              {sortedByAssists.slice(0, 5).map((p, i) => (
+              {sortedByAssists.slice(0, 10).map((p, i) => (
                 <StatLeaderboardRow
                   key={p._id}
                   p={p}
@@ -942,7 +942,7 @@ export default function PlayerDashboard() {
             </div>
 
             <div className="max-w-lg mx-auto space-y-3">
-              {sortedByCleanSheets.slice(0, 5).map((p, i) => (
+              {sortedByCleanSheets.slice(0, 10).map((p, i) => (
                 <StatLeaderboardRow
                   key={p._id}
                   p={p}
