@@ -787,7 +787,7 @@ export default function PlayerDashboard() {
             </div>
 
             <div className="max-w-lg mx-auto space-y-3">
-              {sorted.slice(0, 20).map((p, i) => {
+              {sorted.slice(0, 10).map((p, i) => {
                 const points = Math.round(getPoints(p));
                 const isMe = p._id === player?._id;
                 return (
@@ -1073,7 +1073,7 @@ export default function PlayerDashboard() {
             }}
             className="flex items-center gap-3 w-full text-left hover:bg-gray-100 p-2 rounded-xl"
           >
-            <Trophy size={20} /> <p className="font-bold">League</p>
+            <Trophy size={20} /> <p className="font-bold">Elite 10</p>
           </button>
           <button
             onClick={() => {
