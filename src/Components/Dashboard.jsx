@@ -28,6 +28,7 @@ import {
   isCleanSheetEligible,
   MATCH_COST,
 } from "../../utils/scoring";
+import PodiumFlame, { PodiumFlameStyles } from "../Components/PodiumFlame";
 
 const RANK_STORAGE_KEY = "uybfc_prev_rankings";
 
@@ -465,7 +466,7 @@ export default function PlayerDashboard() {
 
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
-        <div className="md:col-span-2 bg-yellow-400 p-4 sm:p-6 rounded-2xl shadow-xl">
+        <div className="md:col-span-2 bg-purple-600 p-4 sm:p-6 rounded-2xl shadow-xl">
           <div className="flex justify-between mb-2">
             <span className="font-bold text-black text-lg">TOTAL POINTS</span>
             <ChartNoAxesCombined className="text-black" />
@@ -690,7 +691,7 @@ export default function PlayerDashboard() {
               <div>
                 <p className="text-xl font-extrabold text-black">
                   {vp.name}{" "}
-                  {isMe && <span className="text-sm font-normal">(you)</span>}
+                  {isMe && <span className="text-sm font-normal"></span>}
                 </p>
                 {vp.position && (
                   <p className="text-sm text-gray-700">{vp.position}</p>
@@ -719,7 +720,7 @@ export default function PlayerDashboard() {
         key={p._id}
         onClick={() => onSelect(p)}
         className={`flex items-center gap-3 p-4 rounded-2xl shadow-xl w-full text-left transition-transform active:scale-95
-          ${isMe ? "bg-yellow-400" : "bg-blue-200"}`}
+          ${isMe ? "bg-blue-300" : "bg-blue-200"}`}
       >
         <span className="text-lg font-bold w-6 text-black shrink-0">
           {i + 1}
@@ -734,7 +735,7 @@ export default function PlayerDashboard() {
         />
         <span className="flex-1 font-bold text-black">
           {p.name}
-          {isMe && <span className="text-sm font-normal"> (you)</span>}
+          {isMe && <span className="text-sm font-normal"></span>}
         </span>
         <span className="font-bold text-black shrink-0">
           {statValue} {statLabel}
@@ -766,6 +767,8 @@ export default function PlayerDashboard() {
       {/* Full Page League Leaderboard Overlay */}
       {view === "league" && (
         <div className="fixed inset-0 z-50 bg-gradient-to-r from-blue-400 to-blue-300 overflow-y-auto">
+          <PodiumFlameStyles />
+          
           <div className="p-4 sm:p-6">
             <div className="flex items-center justify-center gap-3 mb-1">
               <h2 className="text-2xl font-bold text-black text-center">🏆</h2>
@@ -779,7 +782,7 @@ export default function PlayerDashboard() {
             <h2 className="text-center text-xl font-extrabold text-black mb-1">
               MAIN LEAGUE
             </h2>
-            <div className="text-center text-xs font-bold mb-6 animate-bounce">
+            <div className="text-center text-xs font-bold mb-6">
               TAP TO VIEW PICTURES OR STATS
             </div>
 
@@ -788,11 +791,12 @@ export default function PlayerDashboard() {
                 const points = Math.round(getPoints(p));
                 const isMe = p._id === player?._id;
                 return (
+                  <PodiumFlame rank={i + 1}>
                   <button
                     key={p._id}
                     onClick={() => openProfile(p, "leaderboard")}
                     className={`flex items-center gap-3 p-4 rounded-2xl shadow-xl w-full text-left transition-transform active:scale-95
-                      ${isMe ? "bg-yellow-400" : "bg-blue-200"}`}
+                      ${isMe ? "bg-blue-300" : "bg-blue-200"}`}
                   >
                     <span className="text-lg font-bold w-6 text-black shrink-0">
                       {i + 1}
@@ -810,13 +814,14 @@ export default function PlayerDashboard() {
                     <span className="flex-1 font-bold text-black">
                       {p.name}
                       {isMe && (
-                        <span className="text-sm font-normal"> (you)</span>
+                        <span className="text-sm font-normal"></span>
                       )}
                     </span>
                     <span className="font-bold text-black shrink-0">
                       {points}
                     </span>
                   </button>
+                  </PodiumFlame>
                 );
               })}
             </div>
@@ -824,7 +829,7 @@ export default function PlayerDashboard() {
             <div className="flex justify-center mt-6 pb-6">
               <button
                 onClick={() => navigate(-1)}
-                className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white font-bold px-8 py-3 rounded-2xl shadow-xl transition-all"
+                className="flex items-center gap-2 bg-purple-500 hover:bg-red-600 text-white font-bold px-8 py-3 rounded-2xl shadow-xl transition-all"
               >
                 <X size={18} /> Close Leaderboard
               </button>
@@ -867,7 +872,7 @@ export default function PlayerDashboard() {
             <div className="flex justify-center mt-6 pb-6">
               <button
                 onClick={() => navigate(-1)}
-                className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white font-bold px-8 py-3 rounded-2xl shadow-xl transition-all"
+                className="flex items-center gap-2 bg-purple-500 hover:bg-red-600 text-white font-bold px-8 py-3 rounded-2xl shadow-xl transition-all"
               >
                 <X size={18} /> Close Leaderboard
               </button>
@@ -910,7 +915,7 @@ export default function PlayerDashboard() {
             <div className="flex justify-center mt-6 pb-6">
               <button
                 onClick={() => navigate(-1)}
-                className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white font-bold px-8 py-3 rounded-2xl shadow-xl transition-all"
+                className="flex items-center gap-2 bg-purple-500 hover:bg-red-600 text-white font-bold px-8 py-3 rounded-2xl shadow-xl transition-all"
               >
                 <X size={18} /> Close Leaderboard
               </button>
@@ -957,7 +962,7 @@ export default function PlayerDashboard() {
             <div className="flex justify-center mt-6 pb-6">
               <button
                 onClick={() => navigate(-1)}
-                className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white font-bold px-8 py-3 rounded-2xl shadow-xl transition-all"
+                className="flex items-center gap-2 bg-purple-500 hover:bg-red-600 text-white font-bold px-8 py-3 rounded-2xl shadow-xl transition-all"
               >
                 <X size={18} /> Close Leaderboard
               </button>
@@ -997,7 +1002,7 @@ export default function PlayerDashboard() {
                       key={p._id}
                       onClick={() => openProfile(p, "entrylist")}
                       className={`flex items-center gap-3 p-4 rounded-2xl shadow-xl w-full text-left transition-transform active:scale-95
-                        ${isMe ? "bg-yellow-400" : "bg-blue-200"}`}
+                        ${isMe ? "bg-blue-300" : "bg-blue-200"}`}
                     >
                       <span className="text-lg font-bold w-6 text-black shrink-0">
                         {i + 1}
@@ -1013,7 +1018,7 @@ export default function PlayerDashboard() {
                       <span className="flex-1 font-bold text-black">
                         {p.name}
                         {isMe && (
-                          <span className="text-sm font-normal"> (you)</span>
+                          <span className="text-sm font-normal"></span>
                         )}
                       </span>
                     </button>
@@ -1024,7 +1029,7 @@ export default function PlayerDashboard() {
             <div className="flex justify-center mt-6 pb-6">
               <button
                 onClick={() => navigate(-1)}
-                className="flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white font-bold px-8 py-3 rounded-2xl shadow-xl transition-all"
+                className="flex items-center gap-2 bg-purple-500 hover:bg-red-600 text-white font-bold px-8 py-3 rounded-2xl shadow-xl transition-all"
               >
                 <X size={18} /> Close Entry List
               </button>
@@ -1054,7 +1059,7 @@ export default function PlayerDashboard() {
             className="w-20 h-20 object-contain"
           />
           <button onClick={() => setSidebarOpen(false)}>
-            <X className="bg-yellow-400 rounded shadow-xl" />
+            <X className="bg-purple-600 rounded shadow-xl" />
           </button>
         </div>
         <div className="flex items-center justify-center">
@@ -1113,7 +1118,7 @@ export default function PlayerDashboard() {
           <Link to="/home">
             <button
               onClick={() => localStorage.removeItem("token")}
-              className="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2 rounded-lg shadow"
+              className="w-full bg-purple-500 hover:bg-red-600 text-white font-bold py-2 rounded-lg shadow"
             >
               Logout
             </button>
@@ -1125,7 +1130,7 @@ export default function PlayerDashboard() {
       <main className="flex-1 p-4 sm:p-6 w-full min-w-0">
         <div className="flex items-center gap-4 mb-6">
           <button
-            className="md:hidden bg-yellow-400 p-2 rounded-xl shadow-xl"
+            className="md:hidden bg-purple-700 p-2 rounded-xl shadow-xl"
             onClick={() => setSidebarOpen(true)}
           >
             <Menu />
