@@ -117,6 +117,12 @@ export default function PlayerDashboard() {
   const sortedByGoals = [...players].sort(
     (a, b) => (b.goals ?? 0) - (a.goals ?? 0),
   );
+
+  const rank =
+    sorted.findIndex((p) => String(p._id) === String(player?._id)) + 1;
+
+
+
   const sortedByAssists = [...players].sort(
     (a, b) => (b.assists ?? 0) - (a.assists ?? 0),
   );
@@ -768,7 +774,7 @@ export default function PlayerDashboard() {
       {view === "league" && (
         <div className="fixed inset-0 z-50 bg-gradient-to-r from-blue-400 to-blue-300 overflow-y-auto">
           <PodiumFlameStyles />
-          
+
           <div className="p-4 sm:p-6">
             <div className="flex items-center justify-center gap-3 mb-1">
               <h2 className="text-2xl font-bold text-black text-center">🏆</h2>
@@ -792,35 +798,33 @@ export default function PlayerDashboard() {
                 const isMe = p._id === player?._id;
                 return (
                   <PodiumFlame rank={i + 1}>
-                  <button
-                    key={p._id}
-                    onClick={() => openProfile(p, "leaderboard")}
-                    className={`flex items-center gap-3 p-4 rounded-2xl shadow-xl w-full text-left transition-transform active:scale-95
+                    <button
+                      key={p._id}
+                      onClick={() => openProfile(p, "leaderboard")}
+                      className={`flex items-center gap-3 p-4 rounded-2xl shadow-xl w-full text-left transition-transform active:scale-95
                       ${isMe ? "bg-blue-300" : "bg-blue-200"}`}
-                  >
-                    <span className="text-lg font-bold w-6 text-black shrink-0">
-                      {i + 1}
-                    </span>
-                    <RankBadge playerId={p._id} currentRank={i + 1} />
-                    {/* AvatarThumb renders a div, never a button — safe inside <button> */}
-                    <AvatarThumb
-                      p={p}
-                      size="sm"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        openAvatarZoom(p);
-                      }}
-                    />
-                    <span className="flex-1 font-bold text-black">
-                      {p.name}
-                      {isMe && (
-                        <span className="text-sm font-normal"></span>
-                      )}
-                    </span>
-                    <span className="font-bold text-black shrink-0">
-                      {points}
-                    </span>
-                  </button>
+                    >
+                      <span className="text-lg font-bold w-6 text-black shrink-0">
+                        {i + 1}
+                      </span>
+                      <RankBadge playerId={p._id} currentRank={i + 1} />
+                      {/* AvatarThumb renders a div, never a button — safe inside <button> */}
+                      <AvatarThumb
+                        p={p}
+                        size="sm"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openAvatarZoom(p);
+                        }}
+                      />
+                      <span className="flex-1 font-bold text-black">
+                        {p.name}
+                        {isMe && <span className="text-sm font-normal"></span>}
+                      </span>
+                      <span className="font-bold text-black shrink-0">
+                        {points}
+                      </span>
+                    </button>
                   </PodiumFlame>
                 );
               })}
@@ -1017,9 +1021,7 @@ export default function PlayerDashboard() {
                       />
                       <span className="flex-1 font-bold text-black">
                         {p.name}
-                        {isMe && (
-                          <span className="text-sm font-normal"></span>
-                        )}
+                        {isMe && <span className="text-sm font-normal"></span>}
                       </span>
                     </button>
                   );
@@ -1141,7 +1143,23 @@ export default function PlayerDashboard() {
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-xl font-bold">Hello {player?.name}</h1>
-            <p className="text-gray-700">This is your personal dashboard</p>
+            
+            <p className="text-gray-800 text-sm">This is your personal dashboard</p>
+            <p className="text-gray-800 font-bold">
+              {rank > 0
+                ? `League Position: ${rank}${
+                    rank % 100 >= 11 && rank % 100 <= 13
+                      ? "th"
+                      : rank % 10 === 1
+                        ? "st"
+                        : rank % 10 === 2
+                          ? "nd"
+                          : rank % 10 === 3
+                            ? "rd"
+                            : "th"
+                  }`
+                : "Your league ranking is unavailable"}
+            </p>
           </div>
 
           <div className="relative group">
