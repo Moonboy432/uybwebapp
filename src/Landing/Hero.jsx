@@ -8,8 +8,8 @@ export default function Hero() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-20 flex flex-col lg:flex-row items-center gap-10">
         {/* Text Content */}
         <div className="flex-1 space-y-6">
-          <h1 className="text-2xl lg:text-6xl font-extrabold tracking-tight">
-            <span className="text-yellow-500">UYB.FC</span>
+          <h1 className="text-xl lg:text-6xl font-bold tracking-tight">
+            <span className="">UYB FOOTBALL COMMUNITY</span>
           </h1>
           <p className="text-lg lg:text-xl max-w-xl">
             Join our vibrant football community! Play, compete, and celebrate
@@ -24,7 +24,7 @@ export default function Hero() {
               </button>
             </Link> */}
             <Link to="/login">
-              <button className="bg-yellow-600 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition cursor-pointer">
+              <button className="bg-purple-600  text-black px-6 py-3 rounded-lg font-bold  transition cursor-pointer">
                 Sign In
               </button>
             </Link>

@@ -121,7 +121,10 @@ export default function PlayerDashboard() {
   const rank =
     sorted.findIndex((p) => String(p._id) === String(player?._id)) + 1;
 
-
+  const attendancePercentage =
+    totalMatches > 0 && player
+      ? Math.round((player.played / totalMatches) * 100)
+      : 0;
 
   const sortedByAssists = [...players].sort(
     (a, b) => (b.assists ?? 0) - (a.assists ?? 0),
@@ -483,13 +486,13 @@ export default function PlayerDashboard() {
         </div>
 
         {isSelf && (
-          <div className="bg-blue-200 p-4 sm:p-6 rounded-2xl shadow-xl">
+          <div className="bg-blue-300 p-4 sm:p-6 rounded-2xl shadow-xl">
             <div className="flex justify-between mb-2">
               <span className="font-bold text-black">ACCOUNT</span>
               <CreditCard className="text-black" />
             </div>
             <p
-              className={`text-xl font-extrabold ${debt <= 0 ? "text-blue-400" : "text-red-400"}`}
+              className={`text-xl font-extrabold ${debt <= 0 ? "text-blue-500" : "text-red-500"}`}
             >
               {debt <= 0
                 ? balance > 0
@@ -500,7 +503,7 @@ export default function PlayerDashboard() {
           </div>
         )}
 
-        <div className="bg-blue-200 p-4 sm:p-6 rounded-2xl shadow-xl">
+        <div className="bg-blue-300 p-4 sm:p-6 rounded-2xl shadow-xl">
           <div className="flex justify-between mb-4">
             <span className="font-bold text-black">GOALS & ASSISTS</span>
             <Trophy className="text-black" />
@@ -522,14 +525,14 @@ export default function PlayerDashboard() {
           </div>
         </div>
 
-        <div className="bg-blue-200 p-4 sm:p-6 rounded-2xl shadow-xl">
+        <div className="bg-blue-300 p-4 sm:p-6 rounded-2xl shadow-xl">
           <div className="flex justify-between mb-4">
             <span className="font-bold text-black">CARDS</span>
             <span className="text-lg">🟨🟥</span>
           </div>
           <div className="flex justify-around">
             <div className="text-center">
-              <p className="text-3xl sm:text-4xl font-extrabold text-yellow-500">
+              <p className="text-3xl sm:text-4xl font-extrabold text-yellow-600">
                 {p.yellowCards ?? 0}
               </p>
               <p className="text-xs text-gray-600 mt-1">🟨 Yellow (-1 each)</p>
@@ -545,7 +548,7 @@ export default function PlayerDashboard() {
         </div>
 
         {cleanSheetEligible && (
-          <div className="bg-blue-200 p-4 sm:p-6 rounded-2xl shadow-xl">
+          <div className="bg-blue-300 p-4 sm:p-6 rounded-2xl shadow-xl">
             <div className="flex justify-between mb-4">
               <span className="font-bold text-black">CLEAN SHEETS</span>
               <span className="text-lg">⛔︎</span>
@@ -559,7 +562,7 @@ export default function PlayerDashboard() {
           </div>
         )}
 
-        <div className="bg-blue-200 p-4 sm:p-6 rounded-2xl shadow-xl">
+        <div className="bg-blue-300 p-4 sm:p-6 rounded-2xl shadow-xl">
           <div className="flex justify-between mb-4">
             <span className="font-bold text-black">PLAYER OF THE WEEK</span>
             <Star className="text-black" />
@@ -572,7 +575,7 @@ export default function PlayerDashboard() {
           </div>
         </div>
 
-        <div className="bg-blue-200 p-4 sm:p-6 rounded-2xl shadow-xl">
+        {/* <div className="bg-blue-200 p-4 sm:p-6 rounded-2xl shadow-xl">
           <div className="flex justify-between mb-4">
             <span className="font-bold text-black">ATTENDANCE & BONUS</span>
             <Calendar className="text-black" />
@@ -594,7 +597,7 @@ export default function PlayerDashboard() {
               <p className="text-xs text-gray-600 mt-1">🎁 Zero Debt Bonus</p>
             </div>
           </div>
-        </div>
+        </div> */}
 
         
       </div>
@@ -726,7 +729,7 @@ export default function PlayerDashboard() {
         key={p._id}
         onClick={() => onSelect(p)}
         className={`flex items-center gap-3 p-4 rounded-2xl shadow-xl w-full text-left transition-transform active:scale-95
-          ${isMe ? "bg-blue-300" : "bg-blue-200"}`}
+          ${isMe ? "bg-blue-400" : "bg-blue-300"}`}
       >
         <span className="text-lg font-bold w-6 text-black shrink-0">
           {i + 1}
@@ -786,7 +789,7 @@ export default function PlayerDashboard() {
               <h2 className="text-2xl font-bold text-black text-center">🏆</h2>
             </div>
             <h2 className="text-center text-xl font-extrabold text-black mb-1">
-              MAIN LEAGUE
+              ELITE 10
             </h2>
             <div className="text-center text-xs font-bold mb-6">
               TAP TO VIEW PICTURES OR STATS
@@ -802,7 +805,7 @@ export default function PlayerDashboard() {
                       key={p._id}
                       onClick={() => openProfile(p, "leaderboard")}
                       className={`flex items-center gap-3 p-4 rounded-2xl shadow-xl w-full text-left transition-transform active:scale-95
-                      ${isMe ? "bg-blue-300" : "bg-blue-200"}`}
+                      ${isMe ? "bg-blue-400" : "bg-blue-300"}`}
                     >
                       <span className="text-lg font-bold w-6 text-black shrink-0">
                         {i + 1}
@@ -858,7 +861,7 @@ export default function PlayerDashboard() {
             <h2 className="text-center text-xl font-extrabold text-black mb-1">
               GOALS
             </h2>
-            <div className="text-center text-xs font-bold mb-6 animate-bounce">
+            <div className="text-center text-xs font-bold mb-6">
               TAP ON ANY PLAYER TO VIEW THEIR STATS
             </div>
             <div className="max-w-lg mx-auto space-y-3">
@@ -901,7 +904,7 @@ export default function PlayerDashboard() {
             <h2 className="text-center text-xl font-extrabold text-black mb-1">
               ASSISTS
             </h2>
-            <div className="text-center text-xs font-bold mb-6 animate-bounce">
+            <div className="text-center text-xs font-bold mb-6">
               TAP ON ANY PLAYER TO VIEW THEIR STATS
             </div>
             <div className="max-w-lg mx-auto space-y-3">
@@ -989,7 +992,7 @@ export default function PlayerDashboard() {
               <h2 className="text-2xl font-bold text-black text-center">✅</h2>
             </div>
             <h2 className="text-center text-xl font-extrabold text-black mb-1">
-              NEXT GAME ENTRY LIST
+              PAID TICKETS
             </h2>
             <div className="max-w-lg mx-auto space-y-3">
               {entryListPlayers.length === 0 ? (
@@ -1006,7 +1009,7 @@ export default function PlayerDashboard() {
                       key={p._id}
                       onClick={() => openProfile(p, "entrylist")}
                       className={`flex items-center gap-3 p-4 rounded-2xl shadow-xl w-full text-left transition-transform active:scale-95
-                        ${isMe ? "bg-blue-300" : "bg-blue-200"}`}
+                        ${isMe ? "bg-blue-400" : "bg-blue-300"}`}
                     >
                       <span className="text-lg font-bold w-6 text-black shrink-0">
                         {i + 1}
@@ -1050,7 +1053,7 @@ export default function PlayerDashboard() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed md:static z-50 top-0 left-0 min-h-full w-44 sm:w-52 bg-blue-300 shadow-md p-6 flex flex-col transform transition-transform duration-200
+        className={`fixed md:static z-50 top-0 left-0 min-h-full w-42 sm:w-52 bg-blue-400 shadow-md p-6 flex flex-col transform transition-transform duration-200
           ${sidebarOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0`}
         style={{ willChange: "transform" }}
       >
@@ -1143,8 +1146,10 @@ export default function PlayerDashboard() {
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-xl font-bold">Hello {player?.name}</h1>
-            
-            <p className="text-gray-800 text-sm">This is your personal dashboard</p>
+
+            <p className="text-gray-800 text-sm">
+              Performance Summary
+            </p>
             <p className="text-gray-800 font-bold">
               {rank > 0
                 ? `League Position: ${rank}${
@@ -1160,6 +1165,9 @@ export default function PlayerDashboard() {
                   }`
                 : "Your league ranking is unavailable"}
             </p>
+            <p className="text-gray-800 font-bold">
+              Active: {attendancePercentage}%
+            </p>
           </div>
 
           <div className="relative group">
@@ -1174,10 +1182,10 @@ export default function PlayerDashboard() {
                 <img
                   src={player.avatar}
                   alt={player.name}
-                  className="w-12 h-12 rounded-full object-cover border-4 border-white shadow-lg"
+                  className="w-20 h-20 rounded-full object-cover border-4 border-white shadow-lg"
                 />
               ) : (
-                <div className="w-12 h-12 rounded-full bg-yellow-400 border-4 border-white shadow-lg flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-purple-500 border-4 border-white shadow-lg flex items-center justify-center">
                   <span className="text-lg font-bold text-blue-800">
                     {player?.name?.charAt(0).toUpperCase() ?? "?"}
                   </span>

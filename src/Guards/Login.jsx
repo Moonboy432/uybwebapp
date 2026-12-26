@@ -133,7 +133,7 @@ export default function Login() {
         <button
           onClick={handleLogin}
           disabled={loading}
-          className="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-3 rounded-lg transition duration-300 disabled:opacity-50"
+          className="w-full bg-purple-400  text-black font-semibold py-3 rounded-lg transition duration-300 disabled:opacity-50"
         >
           {loading ? "Logging in..." : "Login to Dashboard"}
         </button>
